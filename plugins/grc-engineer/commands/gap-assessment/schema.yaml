@@ -1,0 +1,121 @@
+meta:
+  id: gap-assessment
+  plugin: grc-engineer
+  description: Aggregate connector findings, map to requested frameworks via SCF crosswalk, and produce a prioritized gap report with remediation links
+
+documentation:
+  summary: Produce a multi-framework gap assessment by joining cached connector findings with the Secure Controls Framework (SCF) crosswalk
+  readme: ./README.md
+
+inputs:
+  - name: frameworks
+    type: text
+    label: Frameworks
+    description: Comma-separated list of frameworks to assess against. Use common names or SCF framework IDs
+    required: true
+    placeholder: SOC2,NIST-800-53,ISO-27001-2022
+    help: |
+      Available frameworks: SOC2, ISO-27001-2022, NIST-800-53-r5, PCI-DSS-4, 
+      FedRAMP-Moderate, FedRAMP-High, CMMC-2, HITRUST-CSF, CIS-v8, HIPAA, 
+      GDPR, NYDFS, DORA, Essential-8, IRAP, ISMAP, PBMM, GLBA
+
+  - name: sources
+    type: text
+    label: Sources
+    description: Restrict to specific connector sources
+    required: false
+    placeholder: aws-inspector,github-inspector
+
+  - name: output
+    type: select
+    label: Output Format
+    description: Report output format
+    required: false
+    options:
+      - value: markdown
+        label: Markdown (default)
+      - value: json
+        label: JSON
+      - value: sarif
+        label: SARIF
+      - value: oscal-ar
+        label: OSCAL Assessment Results
+    default: markdown
+
+  - name: cacheDir
+    type: path
+    label: Cache Directory
+    description: Override default cache directory for findings
+    required: false
+    placeholder: ~/.cache/claude-grc/findings
+
+  - name: reportDir
+    type: path
+    label: Report Directory
+    description: Where to write the report bundle
+    required: false
+    placeholder: ./gap-assessment-{run_id}/
+
+  - name: refresh
+    type: boolean
+    label: Refresh Sources
+    description: Force a fresh collection from each source
+    required: false
+    default: false
+
+  - name: offline
+    type: boolean
+    label: Offline Mode
+    description: Use cached SCF data only, skip network
+    required: false
+    default: false
+
+  - name: quiet
+    type: boolean
+    label: Quiet Mode
+    description: Suppress progress output to stderr
+    required: false
+    default: false
+
+outputs:
+  type: document
+  format: markdown
+  schema:
+    title:
+      type: string
+      required: true
+      description: Report title with frameworks and run details
+    frameworks:
+      type: array
+      required: true
+      description: Frameworks assessed
+    sources:
+      type: array
+      required: true
+      description: Connector sources used
+    coverageTable:
+      type: object
+      required: true
+      description: Per-framework coverage statistics
+    tier1Blockers:
+      type: array
+      required: true
+      description: Critical and high severity findings that must be resolved before audit
+    tier2Findings:
+      type: array
+      description: Medium severity findings
+    tier3Recommendations:
+      type: array
+      description: Low severity recommendations
+    remediationDetails:
+      type: array
+      description: Detailed remediation guidance with code generation links
+
+execution:
+  mode: script
+  script: ../../scripts/gap-assessment.js
+
+ui:
+  icon: magnifying-glass
+  category: analysis
+  priority: high

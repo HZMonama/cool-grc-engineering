@@ -1,0 +1,88 @@
+meta:
+  id: assess
+  plugin: soc2
+  description: Assess readiness for SOC 2 audit
+
+documentation:
+  summary: Evaluates organizational readiness for SOC 2 Type I or Type II audit
+  readme: ./README.md
+
+inputs:
+  - name: scope
+    type: select
+    label: Assessment Scope
+    description: Which Trust Service Criteria to assess
+    required: false
+    options:
+      - value: security
+        label: Security (CC) - Common Criteria
+      - value: availability
+        label: Availability (A)
+      - value: confidentiality
+        label: Confidentiality (C)
+      - value: processing-integrity
+        label: Processing Integrity (PI)
+      - value: privacy
+        label: Privacy (P)
+      - value: all
+        label: All Criteria
+    default: security
+
+  - name: auditType
+    type: select
+    label: Audit Type
+    description: Type I (point-in-time) or Type II (operating effectiveness over time)
+    required: false
+    options:
+      - value: type1
+        label: Type I
+      - value: type2
+        label: Type II
+    default: type2
+
+outputs:
+  type: document
+  format: markdown
+  schema:
+    title:
+      type: string
+      required: true
+      description: Report title including scope and audit type
+    readinessScore:
+      type: number
+      required: true
+      description: Overall readiness percentage
+      range: [0, 100]
+    trustServiceCriteria:
+      type: array
+      description: Breakdown by Trust Service Category
+      items:
+        criterion: string
+        score: number
+        status: [ready, partial, not-ready]
+    gaps:
+      type: array
+      description: Control gaps identified
+      items:
+        controlId: string
+        title: string
+        severity: [critical, high, medium, low]
+        description: string
+    evidenceRequirements:
+      type: array
+      description: Evidence required for audit
+    remediationRecommendations:
+      type: array
+      description: Recommended remediation steps
+    timeline:
+      type: string
+      description: Estimated time to audit readiness
+
+execution:
+  mode: agent
+  skill: soc2-assessor
+
+ui:
+  icon: shield
+  category: framework-assessment
+  priority: high

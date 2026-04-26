@@ -1,0 +1,108 @@
+meta:
+  id: collect
+  plugin: aws-inspector
+  description: Query AWS for compliance-relevant configuration across IAM, S3, CloudTrail, EBS, and emit findings conforming to the v1 contract
+
+documentation:
+  summary: Scans AWS for compliance-relevant resources and configurations. Emits one Finding document per evaluated resource
+  readme: ./README.md
+
+inputs:
+  - name: regions
+    type: text
+    label: Regions
+    description: Comma-separated list of AWS regions to scan. IAM + S3 + CloudTrail have global/multi-region considerations
+    required: false
+    placeholder: us-east-1,us-west-2,eu-west-1
+
+  - name: services
+    type: multiselect
+    label: Services
+    description: AWS services to scan
+    required: false
+    options:
+      - value: iam
+        label: IAM (Identity and Access Management)
+      - value: s3
+        label: S3 (Simple Storage Service)
+      - value: cloudtrail
+        label: CloudTrail
+      - value: ebs
+        label: EBS (Elastic Block Store)
+    default: [iam, s3, cloudtrail, ebs]
+
+  - name: profile
+    type: text
+    label: AWS Profile
+    description: Override the configured AWS profile
+    required: false
+    placeholder: audit-role
+
+  - name: output
+    type: select
+    label: Output Format
+    description: Output format for results
+    required: false
+    options:
+      - value: silent
+        label: Silent (no output)
+      - value: summary
+        label: Summary (default)
+      - value: json
+        label: JSON
+    default: summary
+
+  - name: refresh
+    type: boolean
+    label: Refresh Cache
+    description: Ignore cache and re-query AWS
+    required: false
+    default: false
+
+  - name: quiet
+    type: boolean
+    label: Quiet Mode
+    description: Suppress stderr progress output
+    required: false
+    default: false
+
+outputs:
+  type: findings
+  format: json
+  schema:
+    findings:
+      type: array
+      required: true
+      description: Array of Finding documents conforming to finding.schema.json v1
+      items:
+        source: string
+        resourceType: string
+        resourceId: string
+        controlFramework: string
+        controlId: string
+        status: [pass, fail, unknown]
+        severity: [critical, high, medium, low, info]
+        description: string
+        remediation: string
+        evaluatedAt: string
+    summary:
+      type: object
+      required: true
+      description: Summary of scan results
+      properties:
+        totalResources: number
+        totalEvaluations: number
+        failingCount: number
+        criticalCount: number
+        highCount: number
+        mediumCount: number
+        lowCount: number
+
+execution:
+  mode: script
+  script: ../../scripts/collect.js
+
+ui:
+  icon: cloud
+  category: connector
+  priority: high

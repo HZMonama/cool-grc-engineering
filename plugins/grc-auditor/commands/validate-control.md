@@ -1,0 +1,52 @@
+---
+description: Validate control implementation against framework requirements
+---
+
+# Validate Control
+
+Tests and validates that a control is properly implemented and effective.
+
+## Output file
+
+Write the complete control validation as a markdown report to the active workspace:
+
+```
+grc-reports/grc-auditor-control-validation-{control-id}[-{framework}].md
+```
+
+For example, `/grc-auditor:validate-control CC6.1 SOC2` → `grc-reports/grc-auditor-control-validation-CC6.1-SOC2.md`.
+
+Include today's date and control ID in the report header. Create the `grc-reports/` directory if it does not exist.
+
+## Arguments
+
+- `$1` - Control ID (required, e.g., CC6.1, A.9.1.1, AC-2)
+- `$2` - Framework (optional, defaults to auto-detect)
+
+## Instructions
+
+1. Identify the control requirements from the framework
+2. Design test procedures to validate the control
+3. Execute or guide testing activities
+4. Document findings with:
+   - Control objective
+   - Test procedures performed
+   - Results (Pass/Fail/Partial)
+   - Evidence references
+   - Exceptions noted
+
+## Examples
+
+```bash
+# SOC 2 control validation
+/grc-auditor:validate-control CC6.1 SOC2
+
+# PCI-DSS requirement validation
+/grc-auditor:validate-control 8.4.2 PCIDSS
+
+# ISO 27001 control validation
+/grc-auditor:validate-control A.9.1.1 ISO27001
+
+# NIST 800-53 control validation (auto-detect)
+/grc-auditor:validate-control AC-2
+```
