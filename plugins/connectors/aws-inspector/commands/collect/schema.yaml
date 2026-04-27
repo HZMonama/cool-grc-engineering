@@ -11,7 +11,7 @@ inputs:
   - name: regions
     type: text
     label: Regions
-    description: Regions to scan (default: the config's default_region)
+    description: "Regions to scan (default: the config's default_region)"
     required: false
     placeholder: us-east-1,us-west-2,eu-west-1
 

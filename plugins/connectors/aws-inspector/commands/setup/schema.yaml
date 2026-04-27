@@ -1,7 +1,7 @@
 meta:
   id: setup
   plugin: aws-inspector
-  description: Verify the aws-inspector connector's prerequisites and write its config. Idempotent
+  description: "Verify the aws-inspector connector's prerequisites and write its config. Idempotent"
 
 documentation:
   summary: Prepares the aws-inspector connector

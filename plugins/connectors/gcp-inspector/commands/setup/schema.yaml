@@ -1,7 +1,7 @@
 meta:
   id: setup
   plugin: gcp-inspector
-  description: Verify the gcp-inspector connector's prerequisites and write its config. Idempotent
+  description: "Verify the gcp-inspector connector's prerequisites and write its config. Idempotent"
 
 documentation:
   summary: Prepares the gcp-inspector connector
