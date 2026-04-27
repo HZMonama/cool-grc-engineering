@@ -1,0 +1,67 @@
+meta:
+  id: create
+  plugin: custom-plugin
+  description: Create a new custom plugin with v2 schema format
+
+documentation:
+  summary: Generates a new custom plugin in ~/.config/claude-grc/custom-plugins/
+  readme: ./README.md
+
+inputs:
+  - name: name
+    type: text
+    label: Plugin Name
+    description: Unique name for the plugin (no spaces, use hyphens)
+    required: true
+    placeholder: my-internal-tool
+
+  - name: type
+    type: select
+    label: Plugin Type
+    description: Category of the plugin
+    required: true
+    options:
+      - value: connector
+        label: Connector
+      - value: framework
+        label: Framework
+      - value: tool
+        label: Tool
+
+  - name: description
+    type: textarea
+    label: Description
+    description: What this plugin does
+    required: true
+    placeholder: Scans internal systems for compliance...
+
+  - name: executionMode
+    type: select
+    label: Execution Mode
+    description: How commands are executed
+    required: true
+    options:
+      - value: agent
+        label: Agent (AI-driven)
+      - value: script
+        label: Script (code implementation)
+
+  - name: commands
+    type: text
+    label: Commands
+    description: Comma-separated list of command names
+    required: true
+    placeholder: scan,setup,status
+
+outputs:
+  type: status
+  format: text
+
+execution:
+  mode: agent
+  skill: plugin-generator
+
+ui:
+  icon: plus
+  category: config
+  priority: high

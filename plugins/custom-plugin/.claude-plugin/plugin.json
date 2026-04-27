@@ -1,0 +1,9 @@
+{
+  "name": "custom-plugin",
+  "version": "0.1.0",
+  "description": "Create and manage custom plugins for internal team use",
+  "author": {
+    "name": "CGE Studio"
+  },
+  "license": "MIT"
+}
