@@ -1,0 +1,38 @@
+meta:
+  id: status
+  plugin: github-inspector
+  description: Report configuration state, auth validity, and last-run freshness for the github-inspector connector
+
+documentation:
+  summary: Non-destructive health check for the connector
+  readme: ./README.md
+
+inputs: []
+
+outputs:
+  type: status
+  format: text
+  schema:
+    status:
+      type: string
+      enum: [ready, not-configured, auth-expired, stale, no-cache]
+    auth:
+      type: string
+      description: Auth status with username and scopes
+    scope:
+      type: string
+    lastRun:
+      type: string
+    cached:
+      type: string
+    rateLimit:
+      type: string
+
+execution:
+  mode: script
+  script: scripts/status.sh
+
+ui:
+  icon: activity
+  category: connector-status
+  priority: low

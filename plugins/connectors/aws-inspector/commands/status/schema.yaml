@@ -1,0 +1,40 @@
+meta:
+  id: status
+  plugin: aws-inspector
+  description: Report configuration state, credential validity, and last-run freshness for aws-inspector
+
+documentation:
+  summary: Non-destructive health check for the connector
+  readme: ./README.md
+
+inputs: []
+
+outputs:
+  type: status
+  format: text
+  schema:
+    status:
+      type: string
+      description: Connector status
+      enum: [ready, not-configured, credentials-expired, stale, no-cache]
+    accountId:
+      type: string
+    profile:
+      type: string
+    defaultRegion:
+      type: string
+    lastRun:
+      type: string
+      description: Time since last run
+    cached:
+      type: string
+      description: Cached findings summary
+
+execution:
+  mode: script
+  script: scripts/status.sh
+
+ui:
+  icon: activity
+  category: connector-status
+  priority: low

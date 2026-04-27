@@ -1,0 +1,32 @@
+meta:
+  id: setup
+  plugin: github-inspector
+  description: Verify the github-inspector connector's prerequisites and write its config. Idempotent
+
+documentation:
+  summary: Prepares the github-inspector connector
+  readme: ./README.md
+
+inputs: []
+
+outputs:
+  type: status
+  format: text
+  schema:
+    configured:
+      type: boolean
+    authenticatedAs:
+      type: string
+      description: GitHub login
+    scope:
+      type: string
+      description: Default repository scope
+
+execution:
+  mode: script
+  script: scripts/setup.sh
+
+ui:
+  icon: gear
+  category: connector-setup
+  priority: high

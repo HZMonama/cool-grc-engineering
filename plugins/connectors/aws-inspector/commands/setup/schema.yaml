@@ -1,0 +1,49 @@
+meta:
+  id: setup
+  plugin: aws-inspector
+  description: Verify the aws-inspector connector's prerequisites and write its config. Idempotent
+
+documentation:
+  summary: Prepares the aws-inspector connector
+  readme: ./README.md
+
+inputs:
+  - name: profile
+    type: text
+    label: Profile
+    description: AWS profile to use
+    required: false
+    placeholder: default
+
+  - name: region
+    type: text
+    label: Region
+    description: Default AWS region
+    required: false
+    placeholder: us-east-1
+
+outputs:
+  type: status
+  format: text
+  schema:
+    configured:
+      type: boolean
+      description: Whether the connector is configured
+    accountId:
+      type: string
+      description: AWS account ID
+    caller:
+      type: string
+      description: IAM caller ARN
+    defaultRegion:
+      type: string
+      description: Default region
+
+execution:
+  mode: script
+  script: scripts/setup.sh
+
+ui:
+  icon: gear
+  category: connector-setup
+  priority: high

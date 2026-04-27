@@ -1,0 +1,97 @@
+meta:
+  id: collect
+  plugin: gcp-inspector
+  description: Query GCP for compliance-relevant configuration across IAM, Cloud Storage, audit logs, KMS, and Compute; emit findings conforming to the v1 contract
+
+documentation:
+  summary: Scans a GCP project for compliance-relevant resources and configurations
+  readme: ./README.md
+
+inputs:
+  - name: project
+    type: text
+    label: Project
+    description: Override the configured project ID
+    required: false
+    placeholder: acme-prod
+
+  - name: services
+    type: select
+    label: Services
+    description: Subset of services to scan
+    required: false
+    options:
+      - value: iam
+        label: IAM
+      - value: storage
+        label: Cloud Storage
+      - value: logging
+        label: Logging
+      - value: kms
+        label: KMS
+      - value: compute
+        label: Compute
+    default: all
+
+  - name: output
+    type: select
+    label: Output Format
+    description: Output format for results
+    required: false
+    options:
+      - value: silent
+        label: Silent
+      - value: summary
+        label: Summary
+      - value: json
+        label: JSON
+    default: summary
+
+  - name: refresh
+    type: boolean
+    label: Refresh
+    description: Ignore cached data; re-query GCP
+    required: false
+    default: false
+
+  - name: quiet
+    type: boolean
+    label: Quiet
+    description: No stderr progress
+    required: false
+    default: false
+
+outputs:
+  type: findings
+  format: json
+  schema:
+    findings:
+      type: array
+      description: Array of Finding documents per evaluated resource
+      items:
+        scfControl: string
+        check: string
+        severity: [critical, high, medium, low]
+        resourceId: string
+        message: string
+        remediation: string
+    summary:
+      type: object
+      description: Scan summary
+      properties:
+        resources: number
+        evaluations: number
+        failing: number
+        critical: number
+        high: number
+        medium: number
+        low: number
+
+execution:
+  mode: script
+  script: scripts/collect.js
+
+ui:
+  icon: cloud
+  category: connector
+  priority: high

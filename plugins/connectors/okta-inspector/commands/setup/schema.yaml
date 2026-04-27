@@ -1,0 +1,48 @@
+meta:
+  id: setup
+  plugin: okta-inspector
+  description: Configure the okta-inspector connector — Okta domain and API token. Idempotent
+
+documentation:
+  summary: Configures the okta-inspector connector
+  readme: ./README.md
+
+inputs:
+  - name: domain
+    type: text
+    label: Domain
+    description: Okta domain (e.g., acme.okta.com)
+    required: true
+    placeholder: acme.okta.com
+
+  - name: tokenEnv
+    type: text
+    label: Token Environment Variable
+    description: Environment variable name holding the API token
+    required: false
+    default: OKTA_API_TOKEN
+    placeholder: OKTA_API_TOKEN
+
+outputs:
+  type: status
+  format: text
+  schema:
+    configured:
+      type: boolean
+    domain:
+      type: string
+    orgId:
+      type: string
+    caller:
+      type: string
+    tokenEnv:
+      type: string
+
+execution:
+  mode: script
+  script: scripts/setup.sh
+
+ui:
+  icon: gear
+  category: connector-setup
+  priority: high

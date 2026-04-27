@@ -1,0 +1,95 @@
+meta:
+  id: collect
+  plugin: okta-inspector
+  description: Query Okta for authentication policies, MFA, password policy, session settings, and admin accounts. Emits schema-conformant findings
+
+documentation:
+  summary: Scans an Okta org and emits Findings evaluating identity-related SCF controls
+  readme: ./README.md
+
+inputs:
+  - name: services
+    type: select
+    label: Services
+    description: Subset of services to scan
+    required: false
+    options:
+      - value: policies
+        label: Policies
+      - value: users
+        label: Users
+      - value: factors
+        label: Factors
+      - value: logs
+        label: Logs
+    default: all
+
+  - name: output
+    type: select
+    label: Output Format
+    description: Output format for results
+    required: false
+    options:
+      - value: silent
+        label: Silent
+      - value: summary
+        label: Summary
+      - value: json
+        label: JSON
+    default: summary
+
+  - name: includeDeactivated
+    type: boolean
+    label: Include Deactivated
+    description: Include deactivated users in the scan
+    required: false
+    default: false
+
+  - name: inactiveThresholdDays
+    type: number
+    label: Inactive Threshold
+    description: Flag users inactive beyond this many days
+    required: false
+    placeholder: '90'
+
+  - name: quiet
+    type: boolean
+    label: Quiet
+    description: No stderr progress
+    required: false
+    default: false
+
+outputs:
+  type: findings
+  format: json
+  schema:
+    findings:
+      type: array
+      description: Array of Finding documents
+      items:
+        scfControl: string
+        check: string
+        severity: [critical, high, medium, low, info]
+        resourceId: string
+        message: string
+        remediation: string
+    summary:
+      type: object
+      description: Scan summary
+      properties:
+        resources: number
+        evaluations: number
+        failing: number
+        critical: number
+        high: number
+        medium: number
+        low: number
+
+execution:
+  mode: script
+  script: scripts/collect.js
+
+ui:
+  icon: shield
+  category: connector
+  priority: high

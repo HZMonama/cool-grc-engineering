@@ -1,0 +1,92 @@
+meta:
+  id: collect
+  plugin: github-inspector
+  description: Query GitHub for compliance-relevant configuration and emit findings conforming to the v1 contract
+
+documentation:
+  summary: Scans GitHub repositories in the configured scope and emits findings
+  readme: ./README.md
+
+inputs:
+  - name: scope
+    type: text
+    label: Scope
+    description: Repository scope override
+    required: false
+    placeholder: '@me, org:acme, or repo:owner/name'
+
+  - name: refresh
+    type: boolean
+    label: Refresh
+    description: Ignore cache; always re-query GitHub
+    required: false
+    default: false
+
+  - name: output
+    type: select
+    label: Output Format
+    description: Output format for results
+    required: false
+    options:
+      - value: silent
+        label: Silent
+      - value: summary
+        label: Summary
+      - value: json
+        label: JSON
+    default: summary
+
+  - name: limit
+    type: number
+    label: Limit
+    description: Cap the number of repos scanned (useful for testing)
+    required: false
+    placeholder: '50'
+
+  - name: concurrency
+    type: number
+    label: Concurrency
+    description: Parallel API calls (max 8 to respect rate limits)
+    required: false
+    placeholder: '4'
+
+  - name: quiet
+    type: boolean
+    label: Quiet
+    description: No stderr progress
+    required: false
+    default: false
+
+outputs:
+  type: findings
+  format: json
+  schema:
+    findings:
+      type: array
+      description: Array of Finding documents per repository
+      items:
+        scfControl: string
+        check: string
+        severity: [critical, high, medium, low]
+        repository: string
+        message: string
+        remediation: string
+    summary:
+      type: object
+      description: Scan summary
+      properties:
+        resources: number
+        evaluations: number
+        findings: number
+        high: number
+        medium: number
+        low: number
+
+execution:
+  mode: script
+  script: scripts/collect.js
+
+ui:
+  icon: code
+  category: connector
+  priority: high

@@ -1,0 +1,47 @@
+meta:
+  id: setup
+  plugin: gcp-inspector
+  description: Verify the gcp-inspector connector's prerequisites and write its config. Idempotent
+
+documentation:
+  summary: Prepares the gcp-inspector connector
+  readme: ./README.md
+
+inputs:
+  - name: project
+    type: text
+    label: Project
+    description: GCP project ID
+    required: false
+    placeholder: acme-prod
+
+  - name: region
+    type: text
+    label: Region
+    description: Default GCP region
+    required: false
+    placeholder: us-central1
+
+outputs:
+  type: status
+  format: text
+  schema:
+    configured:
+      type: boolean
+    projectId:
+      type: string
+    projectNumber:
+      type: string
+    caller:
+      type: string
+    defaultRegion:
+      type: string
+
+execution:
+  mode: script
+  script: scripts/setup.sh
+
+ui:
+  icon: gear
+  category: connector-setup
+  priority: high

@@ -1,0 +1,39 @@
+meta:
+  id: status
+  plugin: okta-inspector
+  description: Report configuration state, token validity, and last-run freshness for okta-inspector
+
+documentation:
+  summary: Non-destructive health check for the connector
+  readme: ./README.md
+
+inputs: []
+
+outputs:
+  type: status
+  format: text
+  schema:
+    status:
+      type: string
+      enum: [ready, not-configured, token-missing, token-invalid, stale]
+    domain:
+      type: string
+    orgId:
+      type: string
+    tokenSource:
+      type: string
+    caller:
+      type: string
+    lastRun:
+      type: string
+    cached:
+      type: string
+
+execution:
+  mode: script
+  script: scripts/status.sh
+
+ui:
+  icon: activity
+  category: connector-status
+  priority: low

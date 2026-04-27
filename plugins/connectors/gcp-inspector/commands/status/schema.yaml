@@ -1,0 +1,37 @@
+meta:
+  id: status
+  plugin: gcp-inspector
+  description: Report configuration state, credential validity, and last-run freshness for gcp-inspector
+
+documentation:
+  summary: Non-destructive health check for the connector
+  readme: ./README.md
+
+inputs: []
+
+outputs:
+  type: status
+  format: text
+  schema:
+    status:
+      type: string
+      enum: [ready, not-configured, credentials-expired, project-inaccessible, stale, no-cache]
+    projectId:
+      type: string
+    caller:
+      type: string
+    defaultRegion:
+      type: string
+    lastRun:
+      type: string
+    cached:
+      type: string
+
+execution:
+  mode: script
+  script: scripts/status.sh
+
+ui:
+  icon: activity
+  category: connector-status
+  priority: low

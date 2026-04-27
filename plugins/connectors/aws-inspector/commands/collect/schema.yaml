@@ -4,36 +4,36 @@ meta:
   description: Query AWS for compliance-relevant configuration across IAM, S3, CloudTrail, EBS, and emit findings conforming to the v1 contract
 
 documentation:
-  summary: Scans AWS for compliance-relevant resources and configurations. Emits one Finding document per evaluated resource
+  summary: Scans AWS for compliance-relevant resources and configurations
   readme: ./README.md
 
 inputs:
   - name: regions
     type: text
     label: Regions
-    description: Comma-separated list of AWS regions to scan. IAM + S3 + CloudTrail have global/multi-region considerations
+    description: Regions to scan (default: the config's default_region)
     required: false
     placeholder: us-east-1,us-west-2,eu-west-1
 
   - name: services
-    type: multiselect
+    type: select
     label: Services
-    description: AWS services to scan
+    description: Subset of services to scan
     required: false
     options:
       - value: iam
-        label: IAM (Identity and Access Management)
+        label: IAM
       - value: s3
-        label: S3 (Simple Storage Service)
+        label: S3
       - value: cloudtrail
         label: CloudTrail
       - value: ebs
-        label: EBS (Elastic Block Store)
-    default: [iam, s3, cloudtrail, ebs]
+        label: EBS
+    default: all
 
   - name: profile
     type: text
-    label: AWS Profile
+    label: Profile
     description: Override the configured AWS profile
     required: false
     placeholder: audit-role
@@ -45,24 +45,24 @@ inputs:
     required: false
     options:
       - value: silent
-        label: Silent (no output)
+        label: Silent
       - value: summary
-        label: Summary (default)
+        label: Summary
       - value: json
         label: JSON
     default: summary
 
   - name: refresh
     type: boolean
-    label: Refresh Cache
-    description: Ignore cache and re-query AWS
+    label: Refresh
+    description: Ignore cache; re-query AWS
     required: false
     default: false
 
   - name: quiet
     type: boolean
-    label: Quiet Mode
-    description: Suppress stderr progress output
+    label: Quiet
+    description: No stderr progress
     required: false
     default: false
 
@@ -72,35 +72,29 @@ outputs:
   schema:
     findings:
       type: array
-      required: true
-      description: Array of Finding documents conforming to finding.schema.json v1
+      description: Array of Finding documents per evaluated resource
       items:
-        source: string
-        resourceType: string
+        scfControl: string
+        check: string
+        severity: [critical, high, medium, low]
         resourceId: string
-        controlFramework: string
-        controlId: string
-        status: [pass, fail, unknown]
-        severity: [critical, high, medium, low, info]
-        description: string
+        message: string
         remediation: string
-        evaluatedAt: string
     summary:
       type: object
-      required: true
-      description: Summary of scan results
+      description: Scan summary
       properties:
-        totalResources: number
-        totalEvaluations: number
-        failingCount: number
-        criticalCount: number
-        highCount: number
-        mediumCount: number
-        lowCount: number
+        resources: number
+        evaluations: number
+        failing: number
+        critical: number
+        high: number
+        medium: number
+        low: number
 
 execution:
   mode: script
-  script: ../../scripts/collect.js
+  script: scripts/collect.js
 
 ui:
   icon: cloud
